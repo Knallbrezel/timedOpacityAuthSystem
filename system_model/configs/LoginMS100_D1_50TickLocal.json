@@ -1,0 +1,15 @@
+{
+    "scta": "ole/automata/automatonLoginMS100_D1_50.json",
+    "secret_states": [
+        "F01G"
+    ],
+    "notion": "CLTO",
+    "mode": "TICK",
+    "abstraction": "LOCAL",
+    "intruders": [
+        [
+            "D",
+            "tau"
+        ]
+    ]
+}

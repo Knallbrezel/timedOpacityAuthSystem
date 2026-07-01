@@ -1,0 +1,262 @@
+{
+    "states": [
+        {
+            "name": "P00",
+            "initial": true
+        },
+        {
+            "name": "P01",
+            "initial": false
+        },
+        {
+            "name": "P02",
+            "initial": false
+        },
+        {
+            "name": "P03",
+            "initial": false
+        },
+        {
+            "name": "P04",
+            "initial": false
+        },
+        {
+            "name": "P05",
+            "initial": false
+        },
+        {
+            "name": "P06",
+            "initial": false
+        },
+        {
+            "name": "P07",
+            "initial": false
+        },
+        {
+            "name": "P08",
+            "initial": false
+        },
+        {
+            "name": "P09",
+            "initial": false
+        },
+        {
+            "name": "D01",
+            "initial": false
+        },
+        {
+            "name": "D02",
+            "initial": false
+        },
+        {
+            "name": "R01",
+            "initial": false
+        },
+        {
+            "name": "F01",
+            "initial": false
+        },
+        {
+            "name": "R01G",
+            "initial": false
+        },
+        {
+            "name": "F01G",
+            "initial": false
+        }
+    ],
+    "transitions": [
+        {
+            "origin": "P00",
+            "symbol": "D",
+            "guards": [
+                {
+                    "lower": 1,
+                    "upper": 1
+                }
+            ],
+            "resets": true,
+            "target": "P01"
+        },
+        {
+            "origin": "P01",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P02"
+        },
+        {
+            "origin": "P02",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "D01"
+        },
+        {
+            "origin": "D01",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "R01"
+        },
+        {
+            "origin": "D01",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P03"
+        },
+        {
+            "origin": "P03",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P04"
+        },
+        {
+            "origin": "P04",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P05"
+        },
+        {
+            "origin": "P05",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "D02"
+        },
+        {
+            "origin": "D02",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "R01"
+        },
+        {
+            "origin": "D02",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P06"
+        },
+        {
+            "origin": "P06",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P07"
+        },
+        {
+            "origin": "P07",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P08"
+        },
+        {
+            "origin": "P08",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 0,
+                    "upper": 0
+                }
+            ],
+            "resets": true,
+            "target": "P09"
+        },
+        {
+            "origin": "P09",
+            "symbol": "u",
+            "guards": [
+                {
+                    "lower": 7,
+                    "upper": 11
+                }
+            ],
+            "resets": true,
+            "target": "R01G"
+        },
+        {
+            "origin": "R01",
+            "symbol": "D",
+            "guards": [
+                {
+                    "lower": 1,
+                    "upper": 1
+                }
+            ],
+            "resets": true,
+            "target": "F01"
+        },
+        {
+            "origin": "R01G",
+            "symbol": "D",
+            "guards": [
+                {
+                    "lower": 1,
+                    "upper": 1
+                }
+            ],
+            "resets": true,
+            "target": "F01G"
+        }
+    ]
+}

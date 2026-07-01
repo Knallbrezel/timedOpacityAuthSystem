@@ -1,0 +1,15 @@
+{
+    "scta": "ole/automata/automatonResetMS20_D1_50.json",
+    "secret_states": [
+        "F01G"
+    ],
+    "notion": "CLTO",
+    "mode": "TIMED",
+    "abstraction": "LOCAL",
+    "intruders": [
+        [
+            "D",
+            "tau"
+        ]
+    ]
+}

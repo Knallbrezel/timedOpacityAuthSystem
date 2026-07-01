@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+</head>
+<body>
+
+<h1>Register</h1>
+
+<form id="registerForm">
+  <label>
+    Username:<br>
+    <input type="text" id="username" required>
+  </label><br><br>
+
+  <label>
+    Email:<br>
+    <input type="email" id="email" required>
+  </label><br><br>
+
+  <label>
+    Password:<br>
+    <input type="password" id="password" required>
+  </label><br><br>
+
+  <button type="submit">Register</button>
+</form>
+
+<p id="message"></p>
+
+<p>
+  Already have an account?
+  <a href="login.html">Back to login</a>
+</p>
+
+<script>
+  const form = document.getElementById("registerForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    message.textContent = "Registering...";
+    message.style.color = "black";
+
+    let res;
+    try {
+      res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("username").value,
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value
+        })
+      });
+    } catch (err) {
+      message.textContent = "Could not reach server";
+      message.style.color = "red";
+      return;
+    }
+
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      message.textContent = "✅ Check your email to verify your account";
+      message.style.color = "green";
+      form.reset();
+    } else {
+      message.textContent = data.error || "Registration failed";
+      message.style.color = "red";
+    }
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+
+<body>
+
+  <h1>Login</h1>
+
+  <p>Please enter your username and password to continue.</p>
+
+  <!-- Form containing username and password -->
+  <form id="loginForm">
+    <label>
+      Username:<br>
+      <input type="text" id="username" required>
+    </label><br><br>
+
+    <label>
+      Password:<br>
+      <input type="password" id="password" required>
+    </label><br><br>
+
+    <button type="submit">Login</button>
+
+    <!-- Link to password reset page -->
+    <p>
+      Forgot your password?
+      <a href="resetpassword.html">Reset it here</a>
+    </p>
+  </form>
+
+  <!-- Message that can be changed by the script to display status information -->
+  <p id="message"></p>
+
+  <!-- Link to the register page -->
+  <p>
+    Don't have an account?
+    <a href="register.html">Register here</a>
+  </p>
+
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      message.textContent = "Logging in...";
+      message.style.color = "black";
+
+
+      try {
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          message.textContent = `✅ Login successful!`;
+          message.style.color = "green";
+
+          setTimeout(() => {
+            window.location.href = "/user";
+          }, 5000);
+
+        } else {
+          message.textContent = `${data.error || "Login failed"} (${duration} ms)`;
+          message.style.color = "red";
+        }
+
+      } catch (err) {
+
+        message.textContent = `Could not reach server`;
+        message.style.color = "red";
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>
